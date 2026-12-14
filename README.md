@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="screenshots/home.jpg" alt="Apple TV HTML Template" width="100%">
+<img src="screenshots/tr/home.jpg" alt="Apple TV HTML Template" width="100%">
 
 # Apple TV — HTML Template
 
@@ -33,6 +33,7 @@ Bu şablon, bir film ve dizi yayın platformunun arayüzünü masaüstü ve mobi
 - Bir yayın platformunda ihtiyaç duyulan ekranları kapsayan **22 statik HTML sayfası**
 - Ortak bir stil dosyası ve tekrar kullanılabilir arayüz bileşenleri
 - Koyu ve açık tema
+- İki dil: İngilizce (varsayılan) ve Türkçe — hesap menüsü / footer'daki dil seçici veya `?lang=tr` parametresi
 - Masaüstü, tablet ve mobil uyumlu düzen
 - Arayüzün nasıl çalışacağını gösteren örnek veri ve JavaScript etkileşimleri
 
@@ -47,14 +48,14 @@ Bu şablon, bir film ve dizi yayın platformunun arayüzünü masaüstü ve mobi
 
 | Film / dizi detayı | Katalog |
 |:---:|:---:|
-| ![Detay](screenshots/title.jpg) | ![Katalog](screenshots/catalog.jpg) |
+| ![Detay](screenshots/tr/title.jpg) | ![Katalog](screenshots/tr/catalog.jpg) |
 | **Oynatıcı arayüzü** | **Kütüphane** |
-| ![Oynatıcı](screenshots/player.jpg) | ![Kütüphane](screenshots/library.jpg) |
+| ![Oynatıcı](screenshots/tr/player.jpg) | ![Kütüphane](screenshots/tr/library.jpg) |
 | **Hesap ayarları** | **Giriş** |
-| ![Hesap](screenshots/account.jpg) | ![Giriş](screenshots/signin.jpg) |
+| ![Hesap](screenshots/tr/account.jpg) | ![Giriş](screenshots/tr/signin.jpg) |
 
 <div align="center">
-<img src="screenshots/mobile.jpg" alt="Mobil görünüm" width="720">
+<img src="screenshots/tr/mobile.jpg" alt="Mobil görünüm" width="720">
 </div>
 
 ## Sayfalar
@@ -113,6 +114,7 @@ Proje göreceli yollar kullandığı için GitHub Pages veya herhangi bir statik
 | Ana sayfa satırları | `js/data.js` → `shelves` |
 | Renkler, tema ve yazı tipi | `css/style.css` başındaki değişkenler |
 | Header, footer ve ortak bileşenler | `js/ui.js` |
+| Çeviriler | `js/lang-tr.js` (birebir metinler + kalıp kuralları); yeni dil için aynı yapıda `lang-xx.js` ekleyin |
 | Sayfaya özel davranışlar | `js/pages/` |
 
 Gerçek bir ürüne dönüştürmek için örnek verinin bir API ile, `js/store.js` içindeki tarayıcı depolamasının bir backend ile, oynatıcıdaki simülasyonun da bir `<video>` elemanı veya video oynatıcı kütüphanesiyle değiştirilmesi gerekir.
@@ -128,6 +130,8 @@ appletv-clone/
 ├── js/
 │   ├── icons.js           SVG ikon seti
 │   ├── data.js            Örnek içerik verisi
+│   ├── i18n.js            Hafif çeviri katmanı (dil seçimi)
+│   ├── lang-tr.js         Türkçe sözlük
 │   ├── store.js           Tarayıcı içi örnek durum (localStorage)
 │   ├── ui.js              Ortak bileşenler
 │   └── pages/             Sayfaya özel scriptler

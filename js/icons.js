@@ -10,6 +10,7 @@
     bookmarkFill: F('<path d="M6.5 2.8h11c1 0 1.7.8 1.7 1.7v16a.7.7 0 0 1-1.1.6L12 17.2l-6.1 3.9a.7.7 0 0 1-1.1-.6v-16c0-.9.8-1.7 1.7-1.7z"/>'),
     back: S('<path d="m14.5 5.5-6.5 6.5 6.5 6.5"/>', { sw: 1.7 }),
     chevronRight: S('<path d="m9.5 5.5 6.5 6.5-6.5 6.5"/>', { sw: 1.6 }),
+chevronLeft: S('<path d="m14.5 5.5-6.5 6.5 6.5 6.5"/>', { sw: 1.6 }),
     chevronDown: S('<path d="m6 9.5 6 6 6-6"/>'),
     arrowLeft: S('<path d="M20 12H4.5M10.5 5.5 4 12l6.5 6.5"/>'),
     arrowDown: S('<path d="M12 4v15.5M5.5 13l6.5 6.5 6.5-6.5"/>'),

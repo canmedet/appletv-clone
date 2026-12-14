@@ -309,6 +309,9 @@
     $$('.mode-btn').forEach((b) => { $('.i-sun', b).classList.toggle('on', t === 'light'); $('.i-moon', b).classList.toggle('on', t === 'dark'); $('.lbl', b).textContent = t === 'dark' ? 'Dark Mode' : 'Light Mode'; });
     const meta = $('meta[name=theme-color]'); if (meta) meta.content = t === 'dark' ? '#060606' : '#ffffff';
   }
+  const LANG_TG = '<div class="lang-tg" data-i18n-skip><button type="button" data-lang="en">English</button><button type="button" data-lang="tr">Türkçe</button></div>';
+  document.addEventListener('click', (e) => { const b = e.target.closest('[data-lang]'); if (b && window.I18N) { e.preventDefault(); window.I18N.set(b.dataset.lang); } });
+  function markLang() { const L = (window.I18N && window.I18N.lang) || 'en'; document.querySelectorAll('[data-lang]').forEach((b) => b.classList.toggle('on', b.dataset.lang === L)); }
   function buildHeader(el) {
     const active = el.dataset.nav || '';
     const u = S().user, me = STORE.profile();
@@ -321,7 +324,7 @@
          : '<a class="btn sm ghost" href="signin.html">Sign In</a><a class="btn sm" href="signup.html">Get Started</a>') +
       '</div>' +
       (u ? '<div class="menu" role="menu"><div class="who">' + S().profiles.map((p) => '<button data-act="switch-prof" data-id="' + p.id + '"' + (p.id === me.id ? ' class="on"' : '') + '>' + img(p.avatar) + esc(p.name.split(' ')[0]) + '</button>').join('') + '<a href="profile-edit.html" style="display:flex;flex-direction:column;align-items:center;gap:6px;width:64px;font-size:11px;color:var(--c3);padding:0"><span class="plus">' + ic.plus + '</span>Add</a></div>' +
-        '<a href="account.html">' + ic.account + 'Account</a><a href="library.html">' + ic.bookmark + 'My Library</a><a href="account.html#subscription">' + ic.ticket + 'Subscription</a><a href="account.html#settings">' + ic.settings + 'Settings</a><a href="account.html#support">' + ic.support + 'Help & Support</a><div class="sep"></div><a href="profiles.html">' + ic.userCircle + 'Switch profile</a><button class="danger" data-act="signout">' + ic.signout + 'Sign Out</button></div>' : '') +
+        '<a href="account.html">' + ic.account + 'Account</a><a href="library.html">' + ic.bookmark + 'My Library</a><a href="account.html#subscription">' + ic.ticket + 'Subscription</a><a href="account.html#settings">' + ic.settings + 'Settings</a><a href="account.html#support">' + ic.support + 'Help & Support</a><div class="sep"></div>' + LANG_TG + '<div class="sep"></div><a href="profiles.html">' + ic.userCircle + 'Switch profile</a><button class="danger" data-act="signout">' + ic.signout + 'Sign Out</button></div>' : '') +
       '</div>';
     const search = $('.head-search', el), sInp = $('input', search);
     $('[data-search]', el).addEventListener('click', () => { if (search.classList.contains('open') && sInp.value.trim()) search.submit(); else { search.classList.add('open'); sInp.focus(); } });
@@ -345,7 +348,7 @@
       '<div><h4>Browse</h4><a href="index.html">Home</a><a href="catalog.html?type=movie">Movies</a><a href="catalog.html?type=series">Series</a><a href="catalog.html?type=cartoon">Cartoons</a><a href="genres.html">Genres</a></div>' +
       '<div><h4>Account</h4><a href="account.html">Account</a><a href="library.html">My Library</a><a href="plans.html">Plans & Pricing</a><a href="profiles.html">Profiles</a><a href="account.html#devices">Devices</a></div>' +
       '<div><h4>Company</h4><a href="landing.html">About Apple TV</a><a href="account.html#support">Help Center</a><a href="#" data-act="privacy">Privacy Policy</a><a href="#" data-act="privacy">Terms of Use</a></div></div>' +
-      '<div class="bottom"><span>\u00a9 ' + new Date().getFullYear() + ' Apple TV \u2014 not for commercial purposes, all materials belong to their owners.</span><span>Made with HTML, CSS & JavaScript</span></div></div>';
+      '<div class="bottom"><span>\u00a9 ' + new Date().getFullYear() + ' Apple TV \u2014 not for commercial purposes, all materials belong to their owners.</span><span style="display:flex;gap:14px;align-items:center;flex-wrap:wrap">' + LANG_TG + '<span>Made with HTML, CSS & JavaScript</span></span></div></div>';
   }
   function buildTabbar() {
     const page = document.body.dataset.page;
@@ -365,6 +368,8 @@
     if (document.body.dataset.tabbar !== 'off' && S().user) buildTabbar();
     applyTheme();
     const p = pages[document.body.dataset.page]; if (p) p();
+    if (!document.querySelector('.lang-tg')) { const fc = document.querySelector('.form-card, .auth, main'); if (fc) fc.insertAdjacentHTML('beforeend', '<div style="display:flex;justify-content:center;margin:22px 0">' + LANG_TG + '</div>'); }
+    markLang();
     initRows();
     if (S().downloads.some((d) => d.state === 'loading')) tickDownloads();
   });

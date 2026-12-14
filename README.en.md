@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="screenshots/home.jpg" alt="Apple TV HTML Template" width="100%">
+<img src="screenshots/en/home.jpg" alt="Apple TV HTML Template" width="100%">
 
 # Apple TV — HTML Template
 
@@ -33,6 +33,7 @@ What's included:
 - **22 static HTML pages** covering the screens a streaming platform typically needs
 - A shared stylesheet and reusable UI components
 - Dark and light themes
+- Two languages: English (default) and Turkish — language switch in the account menu / footer, or the `?lang=tr` parameter
 - Layouts for desktop, tablet and mobile
 - Sample data and JavaScript interactions that show how the interface is meant to behave
 
@@ -47,14 +48,14 @@ What's not included:
 
 | Title details | Catalog |
 |:---:|:---:|
-| ![Details](screenshots/title.jpg) | ![Catalog](screenshots/catalog.jpg) |
+| ![Details](screenshots/en/title.jpg) | ![Catalog](screenshots/en/catalog.jpg) |
 | **Player UI** | **Library** |
-| ![Player](screenshots/player.jpg) | ![Library](screenshots/library.jpg) |
+| ![Player](screenshots/en/player.jpg) | ![Library](screenshots/en/library.jpg) |
 | **Account settings** | **Sign in** |
-| ![Account](screenshots/account.jpg) | ![Sign in](screenshots/signin.jpg) |
+| ![Account](screenshots/en/account.jpg) | ![Sign in](screenshots/en/signin.jpg) |
 
 <div align="center">
-<img src="screenshots/mobile.jpg" alt="Mobile view" width="720">
+<img src="screenshots/en/mobile.jpg" alt="Mobile view" width="720">
 </div>
 
 ## Pages
@@ -113,6 +114,7 @@ Because all paths are relative, it can be published on GitHub Pages or any stati
 | Home page rows | `js/data.js` → `shelves` |
 | Colors, theme and font | Variables at the top of `css/style.css` |
 | Header, footer and shared components | `js/ui.js` |
+| Translations | `js/lang-tr.js` (exact strings + pattern rules); add a `lang-xx.js` with the same structure for another language |
 | Page-specific behavior | `js/pages/` |
 
 To turn it into a real product, the sample data needs to be replaced with an API, the browser storage in `js/store.js` with a backend, and the simulated playback in the player with a `<video>` element or a video player library.
@@ -128,6 +130,8 @@ appletv-clone/
 ├── js/
 │   ├── icons.js           SVG icon set
 │   ├── data.js            Sample content data
+│   ├── i18n.js            Lightweight translation layer (language switch)
+│   ├── lang-tr.js         Turkish dictionary
 │   ├── store.js           In-browser sample state (localStorage)
 │   ├── ui.js              Shared components
 │   └── pages/             Page-specific scripts
