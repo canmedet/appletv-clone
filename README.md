@@ -12,7 +12,7 @@ Apple TV tarzı bir film ve dizi platformu için hazırlanmış, saf HTML, CSS v
 ![Template](https://img.shields.io/badge/t%C3%BCr-HTML%20template-111111?style=flat-square)
 ![Bağımlılık yok](https://img.shields.io/badge/ba%C4%9F%C4%B1ml%C4%B1l%C4%B1k-yok-111111?style=flat-square)
 
-**[Canlı önizleme](https://mck44.github.io/appletv-clone/)**
+**[Canlı önizleme](https://canmedet.github.io/appletv-clone/)**
 
 **Türkçe** · [English](README.en.md)
 
@@ -94,7 +94,7 @@ Sayfalarda kullanılan bileşenler `css/style.css` ve `js/ui.js` içinde ortak o
 Kurulum gerektirmez; `index.html` dosyası doğrudan tarayıcıda açılabilir.
 
 ```bash
-git clone https://github.com/mck44/appletv-clone.git
+git clone https://github.com/canmedet/appletv-clone.git
 cd appletv-clone
 ```
 

@@ -12,7 +12,7 @@ A responsive interface template for an Apple TV–style movie and series platfor
 ![Template](https://img.shields.io/badge/type-HTML%20template-111111?style=flat-square)
 ![No dependencies](https://img.shields.io/badge/dependencies-none-111111?style=flat-square)
 
-**[Live preview](https://mck44.github.io/appletv-clone/)**
+**[Live preview](https://canmedet.github.io/appletv-clone/)**
 
 [Türkçe](README.md) · **English**
 
@@ -94,7 +94,7 @@ Components used across the pages are defined in `css/style.css` and `js/ui.js`:
 No installation is required; `index.html` can be opened directly in a browser.
 
 ```bash
-git clone https://github.com/mck44/appletv-clone.git
+git clone https://github.com/canmedet/appletv-clone.git
 cd appletv-clone
 ```
 
